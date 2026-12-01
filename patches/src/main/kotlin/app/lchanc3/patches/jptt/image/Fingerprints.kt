@@ -26,22 +26,6 @@ internal object ArticleUrlDoInBackgroundFingerprint : Fingerprint(
 )
 
 /**
- * `onFinalImageSet()` of the listener `PictureView.showPicture()` gives the
- * controller of an article's picture, called once Fresco has put the image up.
- * An anonymous class, so it is found by the interface method it implements.
- */
-internal object PictureShownFingerprint : Fingerprint(
-    name = "onFinalImageSet",
-    returnType = "V",
-    parameters = listOf(
-        "Ljava/lang/String;",
-        "Lcom/facebook/imagepipeline/image/ImageInfo;",
-        "Landroid/graphics/drawable/Animatable;",
-    ),
-    custom = { _, classDef -> classDef.type.startsWith(PICTURE_VIEW_CLASS.removeSuffix(";") + "\$") },
-)
-
-/**
  * `PictureView.showPicture(int, int, int, boolean)`, which loads an article's
  * picture with a `new ResizeOptions(width, height)` the size of its view, handed
  * straight to `ImageRequestBuilder.setResizeOptions()`.

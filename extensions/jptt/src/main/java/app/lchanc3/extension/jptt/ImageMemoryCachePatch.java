@@ -16,8 +16,8 @@ import android.util.Log;
  * downloaded, which sits in front of the disk cache. Fresco sizes it at 4MB
  * and caches nothing over 512KB, so it holds next to nothing; this sizes it
  * from the settings instead. Its memory is malloc'd, not on the Java heap.
- * The article preload and the GIF player both read through it, so an article's
- * images are fetched once and served from memory from then on.
+ * The article preload fills it and the pictures are decoded out of it, so an
+ * article's images are fetched once and served from memory from then on.
  *
  * <p>An image on PTT is rarely looked at a second time, so there is little to
  * lose by dropping the cache when JPTT is put away, and a big background
@@ -142,7 +142,7 @@ public final class ImageMemoryCachePatch {
             synchronized (cache) {
                 setParams(cache, params(), SystemClock.uptimeMillis());
             }
-            // An image someone still holds, such as a GIF being read, stays
+            // An image someone still holds, such as one being decoded, stays
             // until it is let go of.
             evict(cache);
         } catch (Throwable ex) {
